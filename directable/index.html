@@ -19,6 +19,8 @@ summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .plus{transition:transform .2s}
+@media (max-width: 1000px){.flow-arrow{display:none !important}.flow-card{flex-basis:40% !important}}
+@media (max-width: 560px){.flow-card{flex-basis:100% !important}}
 input,textarea{font:inherit}
 </style>
 <style>html{scroll-behavior:smooth} img{max-width:100%}</style>
@@ -49,30 +51,31 @@ input,textarea{font:inherit}
 
 <section style="background: #0B0B0C; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 48px 28px 72px">
-<div style="display: flex; flex-wrap: wrap; gap: 28px 24px">
-
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0 0 6px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(24px, 2.6vw, 32px)">From one live call to a finished AI shot<span style="color: #FA5804">.</span></h2>
+<p style="margin: 0 0 32px; color: #C8C9CC; font-size: 16px">Same camera, same timing, same performance — only the look is generated.</p>
+<div class="flow" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 14px">
+<div class="flow-card" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative">
+<div style="position: absolute; inset: 0; background: #1C1D21; display: flex; gap: 8px; padding: 10px; box-sizing: border-box">
+<div style="flex: 1; border-radius: 8px; background: #2C2E33; border: 2px solid #FA5804; position: relative; overflow: hidden">
+<svg viewBox="0 0 120 90" style="display: block; width: 100%; height: 100%" aria-hidden="true"><rect width="120" height="90" fill="#2C2E33"></rect><path d="M22 90 C 26 66 44 60 60 60 C 76 60 94 66 98 90 Z" fill="#4A4D54"></path><circle cx="60" cy="40" r="16" fill="#B98A6C"></circle><path d="M44 36 C 44 22 76 22 76 36 L 76 32 C 72 26 48 26 44 32 Z" fill="#3A3C42"></path></svg>
+<span style="position: absolute; left: 6px; bottom: 5px; font-size: 10px; background: #0B0B0C; color: #FFFFFF; padding: 1px 6px; border-radius: 4px">Director</span>
+</div>
+<div style="flex: 1.15; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 1.3">
+<span style="background: #FFFFFF; color: #0B0B0C; border-radius: 8px 8px 8px 2px; padding: 6px 8px">"Camera a bit higher."</span>
+<span style="background: #FFFFFF; color: #0B0B0C; border-radius: 8px 8px 8px 2px; padding: 6px 8px">"Raise the arm at 0:03."</span>
+<span style="color: #9A9CA1; font-size: 10px">● Live on Zoom / Meet</span>
+</div>
+</div>
+</div>
 <div>
-<p style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.14em; color: #FA5804">01 · YOU DIRECT</p>
-<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Talk like you're on set. Every note becomes a task.</p>
-</div>
-<div style="background: #FFFFFF; color: #0B0B0C; border-radius: 14px; padding: 18px 20px; margin-top: auto; aspect-ratio: 16 / 9; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
-<p style="margin: 0 0 10px; font-weight: 700; font-size: 15px">Scene 03 · notes</p>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-<span style="display: flex; gap: 10px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FA5804; color: #0B0B0C; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">✓</span>Camera slightly higher</span>
-<span style="display: flex; gap: 10px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FA5804; color: #0B0B0C; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">✓</span>Move table left</span>
-<span style="display: flex; gap: 10px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; border: 2px solid #C8C9CC; box-sizing: border-box"></span>Raise arm at 0:03</span>
-<span style="display: flex; gap: 10px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; border: 2px solid #C8C9CC; box-sizing: border-box"></span>Add over-the-shoulder</span>
+<p style="margin: 0 0 4px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; color: #FA5804">01 · YOU DIRECT</p>
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Give notes live, like on set.</p>
 </div>
 </div>
-</div>
-
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<div>
-<p style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.14em; color: #FA5804">02 · WE BLOCK</p>
-<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Your artist moves the set, camera and actors in Blender — live.</p>
-</div>
-<div style="border-radius: 14px; overflow: hidden; margin-top: auto; aspect-ratio: 16 / 9">
+<div class="flow-arrow" aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 52px; width: 28px; height: 28px; border-radius: 50%; background: #FA5804; color: #0B0B0C; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">→</div>
+<div class="flow-card" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative">
 <svg viewBox="0 0 480 270" style="display: block; width: 100%; height: auto" role="img" aria-label="Grey-box reference frame, over-the-shoulder two-shot: a blurred foreground mannequin, a seated mannequin across a café table raising one arm along a keyframed arc, window light falling across the floor, with camera framing guides">
 <rect width="480" height="270" fill="#E7E9ED"></rect>
 <polygon points="0,150 480,150 480,270 0,270" fill="#D4D8DE"></polygon>
@@ -112,22 +115,85 @@ input,textarea{font:inherit}
 <text x="370" y="247" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9">SC03-B · F 0072</text>
 </svg>
 </div>
-</div>
-
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <div>
-<p style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.14em; color: #FA5804">03 · AI RENDERS</p>
-<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: #FFFFFF">You leave with references any AI model can follow.</p>
-</div>
-<div style="background: #1A1B1E; border: 1px solid #2C2D31; border-radius: 14px; padding: 16px 20px; margin-top: auto; aspect-ratio: 16 / 9; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: 15px">
-<span style="display: flex; justify-content: space-between; gap: 10px"><span>playblast.mp4</span><span style="color: #9A9CA1">camera + timing</span></span>
-<span style="display: flex; justify-content: space-between; gap: 10px"><span>depth.mp4 · pose.mp4</span><span style="color: #9A9CA1">space + acting</span></span>
-<span style="display: flex; justify-content: space-between; gap: 10px"><span>camera.json</span><span style="color: #9A9CA1">lens + moves</span></span>
-<span style="display: flex; justify-content: space-between; gap: 10px"><span>scene.blend</span><span style="color: #9A9CA1">yours to keep</span></span>
-<span style="margin-top: 4px; padding-top: 10px; border-top: 1px solid #2C2D31; color: #FA5804; font-weight: 600">→ Seedance · Kling · Veo · Runway</span>
+<p style="margin: 0 0 4px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; color: #FA5804">02 · WE BLOCK</p>
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Your artist moves set, camera and actors in Blender.</p>
 </div>
 </div>
+<div class="flow-arrow" aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 52px; width: 28px; height: 28px; border-radius: 50%; background: #FA5804; color: #0B0B0C; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">→</div>
+<div class="flow-card" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative">
+<div style="position: absolute; inset: 0; background: #1C1D21; border: 1px solid #2C2D31; border-radius: 12px; box-sizing: border-box; padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-size: 11px">
+<div style="flex: 1.25; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 10.5px">
+<span style="background: #2C2E33; border-radius: 6px; padding: 6px 4px; color: #FFFFFF; white-space: nowrap; text-align: center">Blocking</span>
+<span style="background: #2C2E33; border-radius: 6px; padding: 6px 4px; color: #FFFFFF; white-space: nowrap; text-align: center">Depth · pose</span>
+<span style="background: #2C2E33; border-radius: 6px; padding: 6px 4px; color: #FFFFFF; white-space: nowrap; text-align: center">Cast refs</span>
+<span style="background: #2C2E33; border-radius: 6px; padding: 6px 4px; color: #FFFFFF; white-space: nowrap; text-align: center">Prompt</span>
+</div>
+<span style="color: #FA5804; font-weight: 800; font-size: 16px" aria-hidden="true">→</span>
+<div style="flex: 1; align-self: stretch; margin: 8px 0; border-radius: 10px; background: #FA5804; color: #0B0B0C; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px">
+<span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; line-height: 1.1">Seedance 2.5</span>
+<span style="font-size: 10px; margin-top: 4px; line-height: 1.3">or Kling, Veo, Runway</span>
+</div>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 4px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; color: #FA5804">03 · WE HAND OFF</p>
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: #FFFFFF">The blocking goes into Seedance 2.5 with your references.</p>
+</div>
+</div>
+<div class="flow-arrow" aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 52px; width: 28px; height: 28px; border-radius: 50%; background: #FA5804; color: #0B0B0C; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">→</div>
+<div class="flow-card" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative">
+<svg viewBox="0 0 480 270" style="display: block; width: 100%; height: 100%" role="img" aria-label="AI-generated frame of the same shot: a warm café at golden hour, a woman in a teal sweater raising her arm across a wooden table, a man in a dark jacket in soft focus in the foreground">
+<defs>
+<filter id="dof" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A1E19"></stop><stop offset="1" stop-color="#4A3226"></stop></linearGradient>
+<linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity="0.55"></stop><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"></stop></linearGradient>
+</defs>
+<rect width="480" height="270" fill="url(#wall)"></rect>
+<polygon points="0,150 480,150 480,270 0,270" fill="#3A2820"></polygon>
+<rect x="330" y="24" width="128" height="118" fill="#FFC77A" filter="url(#glow)" opacity="0.8"></rect>
+<rect x="340" y="34" width="108" height="98" fill="#FFE2B0"></rect>
+<g stroke="#5A3E30" stroke-width="4"><line x1="394" y1="34" x2="394" y2="132"></line><line x1="340" y1="82" x2="448" y2="82"></line></g>
+<polygon points="340,132 448,132 420,270 190,270" fill="url(#shaft)"></polygon>
+<rect x="206" y="58" width="10" height="72" rx="3" fill="#2A1E19"></rect><ellipse cx="211" cy="54" rx="16" ry="10" fill="#E9A957"></ellipse><circle cx="211" cy="56" r="20" fill="#FFC77A" opacity="0.25"></circle>
+<rect x="262" y="96" width="76" height="62" rx="10" fill="#6B4430"></rect>
+<rect x="276" y="102" width="48" height="58" rx="16" fill="#2F6F73"></rect>
+<rect x="294" y="88" width="12" height="16" rx="5" fill="#C68B6A"></rect>
+<ellipse cx="300" cy="74" rx="15" ry="18" fill="#C68B6A"></ellipse>
+<path d="M284 70 C 284 50 316 50 316 70 C 316 62 306 58 300 58 C 292 58 286 62 284 74 Z" fill="#1D1412"></path>
+<path d="M285 72 C 282 86 286 98 292 100 L 290 80 Z" fill="#1D1412"></path>
+<line x1="320" y1="110" x2="342" y2="92" stroke="#2F6F73" stroke-width="11" stroke-linecap="round"></line>
+<line x1="342" y1="92" x2="348" y2="64" stroke="#2F6F73" stroke-width="10" stroke-linecap="round"></line>
+<ellipse cx="349" cy="56" rx="7" ry="9" fill="#C68B6A"></ellipse>
+<line x1="280" y1="112" x2="268" y2="140" stroke="#2F6F73" stroke-width="11" stroke-linecap="round"></line>
+<line x1="268" y1="140" x2="292" y2="152" stroke="#C68B6A" stroke-width="9" stroke-linecap="round"></line>
+<polygon points="150,156 410,156 452,196 110,196" fill="#8B5A3C"></polygon>
+<polygon points="150,156 410,156 420,166 140,166" fill="#A06B48"></polygon>
+<polygon points="110,196 452,196 452,206 110,206" fill="#5E3B27"></polygon>
+<rect x="232" y="140" width="14" height="18" rx="2" fill="#F4EEE6"></rect><ellipse cx="239" cy="140" rx="7" ry="2" fill="#6B4430"></ellipse>
+<rect x="330" y="146" width="12" height="14" rx="2" fill="#F4EEE6"></rect>
+<g filter="url(#dof)">
+<path d="M-20 270 C -10 214 30 196 92 192 C 150 190 196 212 214 270 Z" fill="#1A1E23"></path>
+<rect x="80" y="160" width="30" height="40" rx="12" fill="#8E5E46"></rect>
+<ellipse cx="98" cy="128" rx="40" ry="48" fill="#15171A"></ellipse>
+<path d="M132 118 C 140 130 138 150 126 160" stroke="#B9785A" stroke-width="8" fill="none"></path>
+</g>
+<rect x="0" y="246" width="480" height="24" fill="#000000" opacity="0.45"></rect>
+<polygon points="16,252 16,264 26,258" fill="#FFFFFF"></polygon>
+<rect x="36" y="257" width="380" height="3" rx="1.5" fill="#FFFFFF" opacity="0.3"></rect>
+<rect x="36" y="257" width="150" height="3" rx="1.5" fill="#FA5804"></rect>
+<text x="428" y="262" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10">0:03</text>
+</svg>
 
+</div>
+<div>
+<p style="margin: 0 0 4px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; color: #FA5804">04 · AI RENDERS</p>
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Out comes the shot — framed and timed the way you directed.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
