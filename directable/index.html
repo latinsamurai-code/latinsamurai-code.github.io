@@ -19,6 +19,8 @@ summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .plus{transition:transform .2s}
+.how-cards{display:none}
+@media (max-width: 760px){.how-img{display:none}.how-cards{display:flex}}
 input,textarea,select{font:inherit}
 </style>
 <style>html{scroll-behavior:smooth} img{max-width:100%}</style>
@@ -125,23 +127,27 @@ input,textarea,select{font:inherit}
 <section id="how" style="background: #0A0A0A; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 28px">
 <p style="margin: 0 0 12px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; color: #FA5804">02 — HOW IT WORKS</p>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 22px">
-<div style="flex: 1 1 260px; min-width: 0">
-<div style="aspect-ratio: 371 / 318; border-radius: 12px; overflow: hidden; border: 2px solid #FA5804; box-sizing: border-box"><img src="flow-step1.jpg" alt="A director giving notes on a live video call" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
-<p style="margin: 16px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); color: #FFFFFF">You direct<span style="color: #FA5804">.</span></p>
-<p style="margin: 2px 0 0; font-size: 16px; color: #C8C9CC">Live session on Zoom or Meet</p>
+<div class="how-img" style="margin: 12px -16px 0">
+<img src="how-strip.jpg" alt="How it works: 01 You direct, a director on a live call. 02 We block, a colour-coded Blender stand-in raising his right hand. 03 You generate, the blocking and references go into an AI tool. 04 Your final shot, a Roman general raising his hand before a crowd." style="display: block; width: 100%; height: auto; aspect-ratio: 2172 / 532">
+<div style="display: flex; gap: 8px; padding: 6px 16px 0"><div style="flex: 1 1 0; min-width: 0; padding: 0 8px"><p style="margin: 0; font-size: 15px; color: #C8C9CC">Live on Zoom or Meet. Talk it through like on set.</p></div><div style="flex: 1 1 0; min-width: 0; padding: 0 8px"><p style="margin: 0; font-size: 15px; color: #C8C9CC">Your artist builds it in Blender — hands, face direction and camera made clear for AI.</p></div><div style="flex: 1 1 0; min-width: 0; padding: 0 8px"><p style="margin: 0; font-size: 15px; color: #C8C9CC">Your blocking plus your references go into your AI tool.</p></div><div style="flex: 1 1 0; min-width: 0; padding: 0 8px"><p style="margin: 0; font-size: 15px; color: #C8C9CC">Framed, timed and performed the way you directed.</p></div></div>
 </div>
-<div style="flex: 1 1 260px; min-width: 0">
-<div style="aspect-ratio: 371 / 318; border-radius: 12px; overflow: hidden; border: 2px solid #FA5804; box-sizing: border-box"><img src="flow-step2.jpg" alt="Blender viewport with two stand-in mannequins, one raising his hand" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
-<p style="margin: 16px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); color: #FFFFFF">We block<span style="color: #FA5804">.</span></p>
-<p style="margin: 2px 0 0; font-size: 16px; color: #C8C9CC">3D previs in Blender, in real time</p>
-</div>
-<div style="flex: 1 1 260px; min-width: 0">
-<div style="aspect-ratio: 371 / 318; border-radius: 12px; overflow: hidden; border: 2px dashed #9A9CA1; box-sizing: border-box"><img src="flow-step4.jpg" alt="Example of a shot a filmmaker generates: a Roman general raising his hand before a crowd" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
-<p style="margin: 16px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); color: #FFFFFF">You generate<span style="color: #FA5804">.</span></p>
-<p style="margin: 2px 0 0; font-size: 16px; color: #C8C9CC">With your own AI tool</p>
-</div>
-</div>
+<div class="how-cards" style="margin-top: 20px; flex-wrap: wrap; gap: 32px"><div style="flex: 1 1 100%; min-width: 0">
+<div style="aspect-ratio: 496 / 381; border-radius: 12px; overflow: hidden"><img src="how-1.jpg" alt="A director giving notes on a live video call" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<p style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF"><span style="color: #FA5804">01</span>&nbsp; YOU DIRECT</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #C8C9CC">Live on Zoom or Meet. Talk it through like on set.</p>
+</div><div style="flex: 1 1 100%; min-width: 0">
+<div style="aspect-ratio: 496 / 381; border-radius: 12px; overflow: hidden"><img src="how-2.jpg" alt="Blender blocking: a stand-in raising his right hand, colour-coded right hand, left hand and face direction, inside a camera frame" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<p style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF"><span style="color: #FA5804">02</span>&nbsp; WE BLOCK</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #C8C9CC">Your artist builds it in Blender — hands, face direction and camera made clear for AI.</p>
+</div><div style="flex: 1 1 100%; min-width: 0">
+<div style="aspect-ratio: 496 / 381; border-radius: 12px; overflow: hidden"><img src="how-3.jpg" alt="The blocking with location and character references feeding into an AI video generator" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<p style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF"><span style="color: #FA5804">03</span>&nbsp; YOU GENERATE</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #C8C9CC">Your blocking plus your references go into your AI tool.</p>
+</div><div style="flex: 1 1 100%; min-width: 0">
+<div style="aspect-ratio: 496 / 381; border-radius: 12px; overflow: hidden"><img src="how-4.jpg" alt="Final shot: a Roman general raising his right hand before a crowd, matching the blocking" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<p style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF"><span style="color: #FA5804">04</span>&nbsp; YOUR FINAL SHOT</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #C8C9CC">Framed, timed and performed the way you directed.</p>
+</div></div>
 </div>
 </section>
 
@@ -193,60 +199,11 @@ input,textarea,select{font:inherit}
 </summary>
 <div style="padding: 0 2px 32px"><p style="margin: 0 0 18px; font-size: 16px; color: #2B2D31; max-width: 760px">Traditional previs is made for humans to read. Ours is also made for generative AI — we design each reference to remove ambiguity before it reaches your video generator.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
-<div style="flex: 1.4 1 420px; min-width: 0; border-radius: 14px; overflow: hidden; border: 1px solid #E2E2E4"><svg viewBox="0 0 560 330" style="display: block; width: 100%; height: auto" role="img" aria-label="AI-Optimized Blocking illustration: a yellow and a blue stand-in with different silhouettes, white right hands and black left hands, a dashed eyeline, a marked contact point on a cup, a labelled camera frame and a timeline of beats"><rect width="560" height="330" fill="#F4F5F7"></rect>
-<rect y="226" width="560" height="104" fill="#E6E8EC"></rect>
-<g transform="translate(40 30)">
-<rect x="70" y="176" width="340" height="14" rx="3" fill="#B7BCC5"></rect><rect x="90" y="190" width="10" height="60" fill="#A3A9B2"></rect><rect x="380" y="190" width="10" height="60" fill="#A3A9B2"></rect>
-<rect x="232" y="158" width="16" height="18" rx="3" fill="#FFFFFF" stroke="#8A919C" stroke-width="1.5"></rect>
-<circle cx="240" cy="167" r="18" fill="none" stroke="#FA5804" stroke-width="2" stroke-dasharray="3 3"></circle>
-<rect x="115.0" y="120" width="70" height="86" rx="10" fill="#D9DCE1"></rect>
-<path d="M126.0 138 L171.0 174 L197.0 170" fill="none" stroke="#C99500" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="197.0" cy="170" r="7.5" fill="#0B0B0C" stroke="#C99500" stroke-width="2"></circle>
-<rect x="123.0" y="126" width="54" height="80" rx="18" fill="#F2B705"></rect>
-<rect x="144" y="112" width="12" height="14" rx="4" fill="#C99500"></rect>
-<ellipse cx="150" cy="96" rx="18" ry="21" fill="#F2B705"></ellipse>
-<circle cx="136" cy="80" r="9" fill="#C99500"></circle>
-<polygon points="167,92 177,98 167,103" fill="#C99500"></polygon>
-<path d="M174.0 138 L171.0 174 L187.0 178" fill="none" stroke="#F2B705" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="187.0" cy="178" r="7.5" fill="#FFFFFF" stroke="#C99500" stroke-width="2"></circle>
-<rect x="284.0" y="122" width="92" height="86" rx="10" fill="#D9DCE1"></rect>
-<path d="M365.0 140 L381.0 118 L385.0 84" fill="none" stroke="#1E4FC4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
-<ellipse cx="385.0" cy="75" rx="8" ry="11" fill="#FFFFFF" stroke="#1E4FC4" stroke-width="2"></ellipse>
-<rect x="292.0" y="128" width="76" height="80" rx="14" fill="#2D6BFF"></rect>
-<rect x="324" y="114" width="12" height="14" rx="4" fill="#1E4FC4"></rect>
-<rect x="308" y="74" width="44" height="46" rx="12" fill="#2D6BFF"></rect>
-<rect x="308" y="74" width="44" height="9" rx="4" fill="#1E4FC4"></rect>
-<polygon points="311,92 301,98 311,103" fill="#1E4FC4"></polygon>
-<path d="M295.0 140 L298.0 176 L282.0 178" fill="none" stroke="#2D6BFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="282.0" cy="178" r="7.5" fill="#0B0B0C" stroke="#1E4FC4" stroke-width="2"></circle>
-<line x1="174" y1="94" x2="296" y2="94" stroke="#0B0B0C" stroke-width="1.6" stroke-dasharray="5 4"></line>
-<polygon points="296,89 306,94 296,99" fill="#0B0B0C"></polygon>
-</g>
-<g fill="none" stroke="#0B0B0C" stroke-width="2.2"><path d="M22 36 V20 H38"></path><path d="M522 20 H538 V36"></path><path d="M22 216 V232 H38"></path><path d="M538 216 V232 H522"></path></g>
-<rect x="44" y="12" width="172" height="20" rx="4" fill="#0B0B0C"></rect>
-<text x="52" y="26" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11">CAM A · 50mm · eye level</text>
-<rect x="22" y="262" width="516" height="4" rx="2" fill="#C4C9D1"></rect>
-<circle cx="40" cy="264" r="6" fill="#0B0B0C"></circle>
-<text x="40" y="288" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0B0B0C">0:00</text>
-<text x="40" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#45474D">settle</text>
-<circle cx="210" cy="264" r="6" fill="#0B0B0C"></circle>
-<text x="210" y="288" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0B0B0C">0:02</text>
-<text x="210" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#45474D">glance</text>
-<circle cx="300" cy="264" r="6" fill="#0B0B0C"></circle>
-<text x="300" y="288" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0B0B0C">0:03</text>
-<text x="300" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#45474D">raise R hand</text>
-<circle cx="470" cy="264" r="6" fill="#0B0B0C"></circle>
-<text x="470" y="288" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0B0B0C">0:05</text>
-<text x="470" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#45474D">hold</text>
-<circle cx="190" cy="230" r="11" fill="#FA5804"></circle><text x="190" y="234.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">1</text>
-<circle cx="370" cy="86" r="11" fill="#FA5804"></circle><text x="370" y="90.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">2</text>
-<circle cx="452" cy="82" r="11" fill="#FA5804"></circle><text x="452" y="86.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">3</text>
-<circle cx="300" cy="112" r="11" fill="#FA5804"></circle><text x="300" y="116.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">4</text>
-<circle cx="280" cy="176" r="11" fill="#FA5804"></circle><text x="280" y="180.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">5</text>
-<circle cx="520" cy="248" r="11" fill="#FA5804"></circle><text x="520" y="252.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">6</text>
-<circle cx="232" cy="22" r="11" fill="#FA5804"></circle><text x="232" y="26.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0B0B0C">7</text></svg></div>
+<div style="flex: 1.2 1 420px; min-width: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 496 / 381"><img src="how-2.jpg" alt="AI-Optimized Blocking in Blender: blue right hand, red left hand and yellow face-direction marker on a stand-in, inside a camera frame" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
 <div style="flex: 1 1 280px; min-width: 0">
-<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">1</span><span>Color-coded characters</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">2</span><span>Distinct silhouettes and hair shapes</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">3</span><span>Right and left hands you can tell apart</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">4</span><span>Clear head direction and eyelines</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">5</span><span>Simple props with marked contact points</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">6</span><span>Explicit timing and action beats</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #B23F00; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px">7</span><span>Defined framing and camera movement</span></li></ul>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 6px">
+<li>Colour-coded characters, hands and face direction</li><li>Distinct silhouettes for every performer</li><li>Clear eyelines and head turns</li><li>Simple props with marked contact points</li><li>Explicit timing and action beats</li><li>Defined framing and camera movement</li>
+</ul>
 <p style="margin: 14px 0 0; font-size: 14px; color: #5E6067">Techniques we're developing and testing session by session. No generator follows a reference perfectly — our aim is less ambiguity and fewer retries.</p>
 </div>
 </div>
