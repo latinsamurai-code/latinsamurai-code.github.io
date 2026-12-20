@@ -19,6 +19,8 @@ summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .plus{transition:transform .2s}
+.lbl-s{display:none}
+@media (max-width:600px){.lbl-l{display:none}.lbl-s{display:inline}}
 .how-cards{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{cursor:pointer}
@@ -47,7 +49,7 @@ input,textarea,select{font:inherit}
 <a href="#top" aria-label="DIRECTABLE home" style="display: block; line-height: 0; flex: none"><img src="logo-mark.png" alt="DIRECTABLE." style="height: clamp(24px, 6vw, 32px); width: auto"></a>
 <nav class="nav-d" aria-label="Main" style="display: flex; gap: clamp(16px, 2vw, 28px); align-items: center; font-size: 15px; font-weight: 500"><a href="#how" style="color: #2B2D31; text-decoration: none">How it works</a><a href="#pricing" style="color: #2B2D31; text-decoration: none">Pricing</a><a href="blocking/" style="color: #2B2D31; text-decoration: none">AI Blocking</a><a href="dictionary/" style="color: #2B2D31; text-decoration: none">Dictionary</a><a href="faq/" style="color: #2B2D31; text-decoration: none">FAQ</a></nav>
 <div style="display: flex; gap: 8px; align-items: center; flex: none">
-<a href="#trial" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 10px clamp(14px, 2.4vw, 20px); border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap">Book a free trial</a>
+<a href="#trial" style="text-decoration: none; background: #0B0B0C; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 10px clamp(14px, 2.4vw, 20px); border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap"><span class="lbl-l">Apply for a free trial</span><span class="lbl-s">Free trial</span></a>
 <details class="nav-m"><summary aria-label="Menu" style="list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2E2E4; display: flex; align-items: center; justify-content: center; font-size: 22px">≡</summary>
 <div style="position: absolute; right: clamp(20px, 5vw, 28px); top: 64px; width: min(280px, calc(100vw - 40px)); background: #FFFFFF; border: 1px solid #E2E2E4; border-radius: 14px; box-shadow: 0 20px 40px -20px rgba(11,11,12,0.35); padding: 6px 16px 10px; font-size: 16px; font-weight: 500"><a href="#how" onclick="this.closest('details').open=false" style="display: block; padding: 12px 4px; color: #0B0B0C; text-decoration: none; border-bottom: 1px solid #ECECEC">How it works</a><a href="#pricing" onclick="this.closest('details').open=false" style="display: block; padding: 12px 4px; color: #0B0B0C; text-decoration: none; border-bottom: 1px solid #ECECEC">Pricing</a><a href="blocking/" onclick="this.closest('details').open=false" style="display: block; padding: 12px 4px; color: #0B0B0C; text-decoration: none; border-bottom: 1px solid #ECECEC">AI Blocking</a><a href="dictionary/" onclick="this.closest('details').open=false" style="display: block; padding: 12px 4px; color: #0B0B0C; text-decoration: none; border-bottom: 1px solid #ECECEC">Dictionary</a><a href="faq/" onclick="this.closest('details').open=false" style="display: block; padding: 12px 4px; color: #0B0B0C; text-decoration: none; border-bottom: 1px solid #ECECEC">FAQ</a></div>
 </details>
@@ -212,7 +214,7 @@ input,textarea,select{font:inherit}
 <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 44px; line-height: 1">$0 <span style="font-size: 16px; font-weight: 600; color: #5E6067">/ 30 min</span></p>
 <p style="margin: 0; font-size: 15px; color: #45474D">Bring one shot that AI keeps getting wrong. Work on it live with a DIRECTABLE artist.</p>
 <p style="margin: 0; font-size: 14px; color: #5E6067">Send your brief ahead and your artist prepares before you arrive. No payment. No filmmaking experience or Blender skills needed — just share your AI results with us afterwards.</p>
-<a href="#trial" style="margin-top: auto; text-decoration: none; text-align: center; background: #FA5804; color: #0B0B0C; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px">Book your free trial</a>
+<a href="#trial" style="margin-top: auto; text-decoration: none; text-align: center; background: #FA5804; color: #0B0B0C; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px">Apply for your free trial</a>
 </div>
 <div style="flex: 1.6 1 380px; min-width: 0; background: #0B0B0C; color: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.12em; color: #FA5804">LIVE BLOCKING</p>

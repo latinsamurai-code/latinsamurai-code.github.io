@@ -48,6 +48,8 @@ code{background:#F2F2F3;border-radius:5px;padding:1px 6px;font-size:14px}
 .cta{margin:64px 0 0;background:#0A0A0A;color:#fff;border-radius:20px;padding:clamp(28px,5vw,48px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta .btn{background:#FA5804;color:#0B0B0C;font-size:16px;padding:14px 22px}
 footer{padding:40px 0;color:#45474D;font-size:13px}
+.lbl-s{display:none}
+@media (max-width:600px){.lbl-l{display:none}.lbl-s{display:inline}}
 @media (max-width:760px){
  .two{grid-template-columns:1fr}
  .dt{font-size:14px} .dt td{padding:9px 6px} .dt th{padding:8px 6px} .dt td:first-child{width:44%}
@@ -57,7 +59,7 @@ footer{padding:40px 0;color:#45474D;font-size:13px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><g id="scn"><rect x="-900" y="-500" width="2000" height="1300" fill="#F3F1EC"/><rect x="-900" y="380" width="2000" height="420" fill="#E3DFD6"/><rect x="-700" y="-300" width="60" height="680" fill="#D6D1C6"/><rect x="-470" y="-300" width="60" height="680" fill="#D6D1C6"/><rect x="-240" y="-300" width="60" height="680" fill="#D6D1C6"/><rect x="380" y="-300" width="60" height="680" fill="#D6D1C6"/><rect x="610" y="-300" width="60" height="680" fill="#D6D1C6"/><rect x="840" y="-300" width="60" height="680" fill="#D6D1C6"/><g transform="translate(0,0) scale(1.0)"><rect x="84" y="200" width="14" height="180" rx="6" fill="#5B5E66"/><rect x="102" y="200" width="14" height="180" rx="6" fill="#5B5E66"/><rect x="78" y="66" width="44" height="140" rx="12" fill="#9A9CA3"/><rect x="60" y="72" width="14" height="128" rx="7" fill="#2F6BFF"/><rect x="126" y="72" width="14" height="128" rx="7" fill="#E5343A"/><rect x="94" y="56" width="12" height="14" fill="#9A9CA3"/><circle cx="100" cy="38" r="22" fill="#F2C200"/><circle cx="92" cy="36" r="2.6" fill="#0B0B0C"/><circle cx="108" cy="36" r="2.6" fill="#0B0B0C"/></g></g></defs></svg>
-<header><div class="wrap"><div class="hd"><a href="../"><img src="../logo-full.png" alt="DIRECTABLE"></a><a class="btn" href="../#trial">Book a free trial</a></div>
+<header><div class="wrap"><div class="hd"><a href="../"><img src="../logo-full.png" alt="DIRECTABLE"></a><a class="btn" href="../#trial"><span class="lbl-l">Apply for a free trial</span><span class="lbl-s">Free trial</span></a></div>
 <nav class="nav"><a href="#shot">01 Shot size</a><a href="#camera">02 Camera</a><a href="#blocking">03 Left, right & eyeline</a><a href="#perf">04 Performance & timing</a></nav></div></header>
 <main class="wrap">
 <div class="hero">
