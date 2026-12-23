@@ -46,6 +46,7 @@ p{margin:0 0 14px}.sub{color:var(--sub)}
 .ph{margin:4px -22px 18px;height:300px;background-size:cover;background-position:center}
 blockquote{margin:6px 0 18px;padding:2px 0 2px 18px;border-left:1px solid var(--ink);font:italic 300 22px/1.4 var(--serif)}
 .staff{border-top:1px solid var(--ink)}
+.staff a.row{text-decoration:none;color:inherit}.staff a.row .v{text-decoration:underline;text-underline-offset:4px}
 .staff .row b{font-weight:400;display:block}.staff .row small{display:block;font-size:14px;color:var(--sub)}
 .warn{background:var(--card);border:1px solid var(--line);padding:14px 16px;font-size:15px;margin:6px 0 16px}
 footer{padding:28px 22px 40px;text-align:center;font:300 14px var(--sans);color:var(--sub)}
@@ -112,7 +113,7 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <h2>A Balinese family, just across the street.</h2>
   <p>Zen Hideaway is run by a Balinese family business. Our team lives right across the street, and housekeeping comes six days a week.</p>
   <div class="staff">
-    <div class="row"><span><b>Pak Wayan</b><small>Manages the property · garden · driver</small></span><span class="v">WhatsApp</span></div>
+    <a class="row wa" data-wa="staff" data-msg="Hello Pak Wayan,"><span><b>Pak Wayan</b><small>Manages the property · garden · driver</small></span><span class="v">WhatsApp &rsaquo;</span></a>
     <div class="row"><span><b>Ibu Kadek</b><small>Housekeeping, 6 days a week</small></span></div>
     <div class="row"><span><b>Cito</b><small>Bookings and online messages</small></span></div>
   </div>
@@ -124,7 +125,7 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="eye">Breakfast</div>
   <h2>Good morning.</h2>
   <p>One main and one fresh for each plate, cooked by our team and served at the villa. Build each plate, then send the order.</p>
-  <div class="rows"><div class="row"><span class="k">Breakfast plate</span><span class="v">IDR 60,000</span></div><div class="row"><span class="k">Balinese coffee</span><span class="v">IDR 30,000</span></div></div>
+  <div class="rows"><div class="row"><span class="k">Breakfast plate</span><span class="v">IDR 60,000</span></div><div class="row"><span class="k">Balinese coffee</span><span class="v">IDR 30,000</span></div><div class="row"><span class="k">Tea</span><span class="v">IDR 20,000</span></div></div>
   <h3>I &nbsp;The main &middot; choose one</h3>
   <div class="ch" data-g="m"></div>
   <div class="op" id="opm"></div>
@@ -133,8 +134,9 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="op" id="opf"></div>
   <a class="btn ghost" id="badd" href="#">Add this plate</a>
   <div id="plates"></div>
-  <h3>Balinese coffee</h3>
-  <div class="row" style="border:0;padding-top:0"><span class="k">Cups</span><div class="qty" id="cq"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="cn">0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+  <h3>Coffee &amp; tea</h3>
+  <div class="row"><span class="k">Balinese coffee</span><div class="qty" id="cq"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="cn">0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+  <div class="row"><span class="k">Tea</span><div class="qty" id="tq"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="tn">0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
   <h3>When</h3>
   <div class="frm">
     <label>Day<select id="bday"><option>Tomorrow</option><option>Today</option></select></label>
@@ -144,7 +146,7 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   </div>
   <div class="row tot"><span>Total</span><span class="v" id="btot">IDR 0</span></div>
   <a class="btn" id="bsend" href="#">Send breakfast order</a>
-  <p class="note">Sends via WhatsApp to Pak Wayan. Payment at check-out.</p>
+  <p class="note">Sends via WhatsApp to Pak Wayan. Payment in cash.</p>
 </section>
 
 <section id="garden">
@@ -165,6 +167,8 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   </div>
   <h3>Gate</h3>
   <p>The gate from the parking area has a smart lock. Your entry code is sent to you before arrival. Please keep it to yourself and don't share it with anyone outside your group.</p>
+  <h3>Payment</h3>
+  <p>All payments at the villa, for breakfast, rides and food, are in cash (Indonesian rupiah).</p>
   <h3>Speaker</h3>
   <p>The villa has a Bluetooth speaker. Pair it with your phone and play whatever suits your mood.</p>
   <h3>Safe box</h3>
@@ -184,7 +188,7 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
     <div class="row"><span class="k">From Ubud, one way</span><span class="v">IDR 150,000</span></div>
     <div class="row"><span class="k">Other destinations</span><span class="v">Ask Pak Wayan</span></div>
   </div>
-  <p class="note">Prices per car, one way, as of December 2026.</p>
+  <p class="note">Prices per car, one way, as of December 2026. Payment in cash.</p>
   <a class="btn" data-wa="staff" data-msg="Hello Pak Wayan, I would like to book a ride:">Book a ride</a>
 </section>
 
@@ -201,7 +205,7 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="frm"><label class="full">Your name<input id="wname" placeholder="e.g. Sam"></label><label class="full">Notes<input id="wnote" placeholder="Not spicy, time, extra rice..."></label></div>
   <div class="row tot"><span id="wcount">Nothing chosen yet</span><span class="v" id="wtot"></span></div>
   <a class="btn" id="wsend" href="#">Send food order</a>
-  <p class="note">Sends via WhatsApp. Please have cash ready on delivery.</p>
+  <p class="note">Sends via WhatsApp. Payment in cash on delivery.</p>
 </section>
 
 <footer><img src="img/logo-black.png" alt="">#1 · Bongkasa · Bali<br>Thank you for staying with us.</footer>
@@ -226,7 +230,7 @@ addEventListener("popstate",function(){show(location.hash.slice(1))});
 if(location.hash&&$(location.hash.slice(1)))show(location.hash.slice(1));
 document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me/"+WA[a.dataset.wa]+"?text="+encodeURIComponent(TAG+(a.dataset.msg||""));a.target="_blank";a.rel="noopener"});
 // Breakfast order
-(function(){var P=60,C=30,cups=0,plates=[],sel={m:null,mo:null,f:null,fo:null};
+(function(){var P=60,C=30,T=20,teas=0,cups=0,plates=[],sel={m:null,mo:null,f:null,fo:null};
   var M={m:[["Eggs","with pork bacon, chicken sausage, vegetables, toast and avocado",["Omelette","Fried","Scrambled","Poached"]],["Pancakes","with honey and maple syrup",["Banana","Pineapple","Plain"]]],
          f:[["Fruit platter","fresh tropical fruits",[]],["Fruit juice","freshly squeezed",["Orange","Watermelon","Pineapple","Papaya"]]]};
   var k=function(n){return "IDR "+(n*1000).toLocaleString("en-US")};
@@ -238,7 +242,7 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     ["m","f"].forEach(function(g){document.querySelectorAll('.ch[data-g="'+g+'"] button').forEach(function(b){b.classList.toggle("on",+b.dataset.i===sel[g])});
       var o=sel[g]==null?[]:M[g][sel[g]][2];$("op"+g).innerHTML=o.map(function(x,i){return '<button type="button" data-o="'+i+'"'+(i===sel[g+"o"]?' class="on"':'')+'>'+x+'</button>'}).join("")});
     $("plates").innerHTML=plates.map(function(p,i){return '<div class="row"><span>Plate '+(i+1)+': '+p+'</span><button type="button" data-x="'+i+'">Remove</button></div>'}).join("");
-    $("cn").textContent=cups;$("btot").textContent=k(plates.length*P+cups*C)}
+    $("cn").textContent=cups;$("tn").textContent=teas;$("btot").textContent=k(plates.length*P+cups*C+teas*T)}
   function name(g){var x=M[g][sel[g]],o=x[2].length?x[2][sel[g+"o"]]:null;return g==="m"?(o?o+" "+x[0].toLowerCase():x[0]):(o?o+" juice":x[0])}
   $("badd").onclick=function(e){e.preventDefault();
     if(sel.m==null||sel.f==null){alert("Please choose one main and one fresh.");return}
@@ -246,13 +250,15 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     plates.push(name("m")+", "+name("f"));sel={m:null,mo:null,f:null,fo:null};draw()};
   $("plates").onclick=function(e){var b=e.target.closest("button");if(b){plates.splice(+b.dataset.x,1);draw()}};
   $("cq").onclick=function(e){var b=e.target.closest("button");if(b){cups=Math.max(0,Math.min(20,cups+ +b.dataset.d));draw()}};
+  $("tq").onclick=function(e){var b=e.target.closest("button");if(b){teas=Math.max(0,Math.min(20,teas+ +b.dataset.d));draw()}};
   var t=$("btime");for(var h=7;h<=10;h++)["00","30"].forEach(function(m){if(h===10&&m==="30")return;var o=document.createElement("option");o.textContent=h+":"+m;if(h===8&&m==="00")o.selected=true;t.appendChild(o)});
   $("bsend").onclick=function(e){e.preventDefault();
-    if(!plates.length&&!cups){alert("Please add at least one plate.");return}
+    if(!plates.length&&!cups&&!teas){alert("Please add at least one plate.");return}
     var n=$("bname").value.trim(),m=TAG+"Breakfast order"+(n?" ("+n+")":"")+": "+$("bday").value+" at "+t.value;
     plates.forEach(function(p,i){m+="\n"+(i+1)+". "+p});
     if(cups)m+="\n"+cups+" x Balinese coffee";
-    m+="\nTotal: "+k(plates.length*P+cups*C);
+    if(teas)m+="\n"+teas+" x Tea";
+    m+="\nTotal: "+k(plates.length*P+cups*C+teas*T)+" (cash)";
     if($("bnote").value.trim())m+="\nNotes: "+$("bnote").value.trim();
     location.href="https://wa.me/"+WA.staff+"?text="+encodeURIComponent(m)};
   draw()})();
