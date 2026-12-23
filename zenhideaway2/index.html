@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zen Hideaway #2 · House manual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f1ea">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+@font-face{font-family:"Cormorant Local";src:url(fonts/CormorantGaramond.ttf);font-weight:300 700}
+@font-face{font-family:"Cormorant Local";src:url(fonts/CormorantGaramond-Italic.ttf);font-style:italic;font-weight:300 700}
+@font-face{font-family:"Jost Local";src:url(fonts/Jost.ttf);font-weight:300 600}
+:root{--bg:#f5f1ea;--card:#faf8f4;--ink:#1d1b18;--sub:#5c554b;--line:#ddd5c8;
+--serif:"Cormorant Garamond","Cormorant Local",Georgia,serif;--sans:Jost,"Jost Local",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;max-width:620px;margin:0 auto;min-height:100vh}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:calc(env(safe-area-inset-top) + 60px);padding:env(safe-area-inset-top) 14px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .bk{border:0;background:none;color:var(--ink);font:400 15px var(--sans);letter-spacing:.06em;min-height:44px;padding:0 6px;visibility:hidden}
+.bar .bk.on{visibility:visible}
+.bar .logo{position:absolute;left:50%;transform:translateX(-50%);border:0;background:none;padding:4px;display:flex;align-items:center;gap:8px}
+.bar .logo img{height:26px;display:block}.bar .logo span{font:400 13px var(--sans);letter-spacing:.2em;color:var(--ink);margin-top:6px}
+.bar .sp{width:66px}
+section{display:none;padding:26px 22px 64px}section.on{display:block}
+.eye{font:400 13px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+h2{font:italic 300 40px/1.08 var(--serif);margin:0 0 16px}
+h3{font:400 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;margin:30px 0 10px;padding-top:16px;border-top:1px solid var(--ink)}
+p{margin:0 0 14px}.sub{color:var(--sub)}
+.hero{position:relative;margin:-26px -22px 22px;height:clamp(300px,52vh,460px);background:url(img/hero.jpg) 50% 35%/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,0) 35%,rgba(20,18,15,.6))}
+.hero>*{position:relative}.hero .eye{color:#fff}
+.hero h2{color:#fff;margin:0;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
+.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:16px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit}
+.tiles button:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+.tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tiles b{font:400 18px/1.2 var(--sans)}.tiles small{font:300 14px/1.3 var(--sans);color:var(--sub);margin-top:-4px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line)}
+.row .k{color:var(--sub)}.row .v{font-weight:400;text-align:right}
+.rows{border-top:1px solid var(--ink);margin-bottom:18px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 14px var(--sans);letter-spacing:.2em;text-transform:uppercase;border:0;margin-top:14px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.note{font:300 14px/1.45 var(--sans);color:var(--sub);margin-top:10px}
+.ph{margin:4px -22px 18px;height:300px;background-size:cover;background-position:center}
+blockquote{margin:6px 0 18px;padding:2px 0 2px 18px;border-left:1px solid var(--ink);font:italic 300 22px/1.4 var(--serif)}
+.staff{border-top:1px solid var(--ink)}
+.staff .row b{font-weight:400;display:block}.staff .row small{display:block;font-size:14px;color:var(--sub)}
+.warn{background:var(--card);border:1px solid var(--line);padding:14px 16px;font-size:15px;margin:6px 0 16px}
+footer{padding:28px 22px 40px;text-align:center;font:300 14px var(--sans);color:var(--sub)}
+footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:6px 0 8px}
+.frm label{display:flex;flex-direction:column;gap:6px;font:400 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.frm .full{grid-column:1/-1}
+.frm input,.frm select{font:300 17px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:10px 2px;border-radius:0;-webkit-appearance:none;appearance:none;width:100%;outline:0}
+.qty{display:flex;align-items:center;border:1px solid var(--ink);width:max-content}
+.qty button{width:48px;height:44px;border:0;background:none;color:var(--ink);font-size:22px}
+.qty span{min-width:30px;text-align:center;font:400 18px var(--sans);color:var(--ink);letter-spacing:0}
+.tot{border-bottom:0;border-top:1px solid var(--ink);margin-top:22px;font-weight:400}
+</style>
+</head>
+<body>
+<header class="bar"><button class="bk" id="back">&lsaquo; Menu</button><button class="logo" id="home" aria-label="Home"><img src="img/logo-black.png" alt="Zen Hideaway"><span>#2</span></button><span class="sp"></span></header>
+
+<section id="home-s" class="on">
+  <div class="hero"><div class="eye">Welcome to Zen Hideaway #2</div><h2>Imperfect, impermanent,<br>and quietly yours.</h2></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="rows">
+    <div class="row"><span class="k">Wi-Fi network</span><span class="v">Zen Hideaway2</span></div>
+    <div class="row"><span class="k">Password</span><span class="v">wabisabi2</span></div>
+  </div>
+  <a class="btn" data-wa="staff" data-msg="Hello Pak Wayan,">Message Pak Wayan</a>
+  <p class="note">Messages and orders open in WhatsApp. Please make sure the app is installed on your device.</p>
+</section>
+
+<section id="house">
+  <div class="eye">The house</div>
+  <h2>A teak house, a Zen idea.</h2>
+  <p>You are staying in a 150-year-old teak house from the island of Sumbawa, redesigned by a Japanese Zen teacher for his meditation practice. It was built, with much love and care, around the aesthetic and principle of wabi-sabi.</p>
+  <h3>The space</h3>
+  <p>An open-air villa on two floors: a breezy living and dining level, a master bedroom, a guest room that doubles as a meditation room, a small study with air conditioning, and an open-air kitchen. The whole house is yours; the grassy swing area is shared with Zen Hideaway #1 and #3.</p>
+  <blockquote>Beauty that is imperfect, impermanent and incomplete.</blockquote>
+  <p class="sub">Wabi-sabi is a Japanese way of seeing, centred on accepting transience and imperfection: asymmetry, roughness, simplicity, modesty, intimacy, and the honest integrity of natural materials.</p>
+  <h3>For a pleasant stay</h3>
+  <p>Our home is beautiful and cosy, but it is not a typical luxury villa where everything works perfectly all the time. Being open-air, you will hear the jungle, and meet geckos and the odd insect; there are no walls between you and nature. If anything is inconvenient, please tell us and our team will take care of it as quickly as possible.</p>
+  <h3>The village</h3>
+  <p>You are in Bongkasa, Abiansemal, a traditional Balinese village of stepped rice terraces, temple ceremonies and daily offerings. You may see farmers at work and temple dancers in the evening. In the daytime you may hear the river-rafting and swing park next door.</p>
+  <p>Please treat our neighbours and the villagers with kindness and respect. Thank you.</p>
+</section>
+
+<section id="staff">
+  <div class="eye">Our team</div>
+  <h2>A Balinese family, just across the street.</h2>
+  <p>Zen Hideaway is run by a Balinese family business. Our team lives right across the street, and housekeeping comes six days a week.</p>
+  <div class="staff">
+    <div class="row"><span><b>Pak Wayan</b><small>Manages the property · garden · driver</small></span><span class="v">WhatsApp</span></div>
+    <div class="row"><span><b>Ibu Kadek</b><small>Housekeeping, 6 days a week</small></span></div>
+    <div class="row"><span><b>Cito</b><small>Bookings and online messages</small></span></div>
+  </div>
+  <a class="btn" data-wa="staff" data-msg="Hello Pak Wayan,">Message Pak Wayan</a>
+  <p class="note">+62 812-3964-5315 · WhatsApp</p>
+</section>
+
+<section id="breakfast">
+  <div class="eye">Breakfast</div>
+  <h2>Breakfast at the villa.</h2>
+  <p>Our team cooks breakfast and serves it at the villa, at the time you choose.</p>
+  <div class="rows"><div class="row"><span class="k">Price</span><span class="v">IDR 60,000 per plate</span></div></div>
+  <h3 style="border-top:0;padding-top:0;margin-top:22px">Order</h3>
+  <div class="frm">
+    <label>Plates<div class="qty"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="bq">2</span><button type="button" data-d="1" aria-label="More">+</button></div></label>
+    <label>Day<select id="bday"><option>Tomorrow</option><option>Today</option></select></label>
+    <label>Time<select id="btime"></select></label>
+    <label class="full">Your name<input id="bname" placeholder="e.g. Sam"></label>
+    <label class="full">Notes<input id="bnote" placeholder="Allergies, no egg, vegetarian..."></label>
+  </div>
+  <div class="row tot"><span>Total</span><span class="v" id="btot">IDR 120,000</span></div>
+  <a class="btn" id="bsend" href="#">Send breakfast order</a>
+  <p class="note">Sends via WhatsApp to Pak Wayan. Payment at check-out.</p>
+</section>
+
+<section id="garden">
+  <div class="eye">The garden</div>
+  <h2>Swing over the valley.</h2>
+  <div class="ph" style="background-image:url(img/swing.jpg);background-position:50% 60%"></div>
+  <h3>The swing</h3>
+  <p>The swing on the cliff is the shared space of the estate, so you may meet guests from Zen Hideaway #1 and #3 there. Join them, or simply enjoy watching them scream.</p>
+  <div class="warn">The swing is not the safest thing on earth. You ride it at your own risk. The owners are not responsible for accidents, injuries or lost belongings.</div>
+  <div class="ph" style="background-image:url(img/hammock.jpg);background-position:50% 55%"></div>
+  <h3>The spider web</h3>
+  <p>Our net hammock among the trees is firmly set up, but it has its limits.</p>
+  <div class="warn">One person at a time, and please do not use it if you weigh more than 80 kg (176 lbs).</div>
+</section>
+
+<section id="info">
+  <div class="eye">House info</div>
+  <h2>Good to know.</h2>
+  <div class="rows">
+    <div class="row"><span class="k">Wi-Fi</span><span class="v">Zen Hideaway2</span></div>
+    <div class="row"><span class="k">Password</span><span class="v">wabisabi2</span></div>
+  </div>
+  <h3>Speaker</h3>
+  <p>The villa has a Bluetooth speaker. Pair it with your phone and play whatever suits your mood.</p>
+  <h3>Safe box</h3>
+  <p>Bongkasa is a very safe community, and the neighbourhood dogs guard it well, maybe a little too well. Still, keep valuables in the safe box under the bathroom counter.</p>
+  <h3>Mosquitoes</h3>
+  <p>Take the black electronic mosquito light into your bedroom and leave it on at night. Organic repellent is by the kitchen.</p>
+</section>
+
+<section id="go">
+  <div class="eye">Getting around</div>
+  <h2>Pak Wayan will drive you.</h2>
+  <p>Pak Wayan has a van (Toyota Avanza) and can take you to the airport, Ubud or anywhere on the island. Please arrange trips with him directly.</p>
+  <div class="rows">
+    <div class="row"><span class="k">To the airport</span><span class="v">IDR 350,000</span></div>
+    <div class="row"><span class="k">From the airport</span><span class="v">IDR 400,000</span></div>
+    <div class="row"><span class="k">To or from Ubud, each way</span><span class="v">IDR 150,000</span></div>
+  </div>
+  <p class="note">Please confirm the price with Pak Wayan when you book.</p>
+  <a class="btn" data-wa="staff" data-msg="Hello Pak Wayan, I would like to book a ride:">Book a ride</a>
+</section>
+
+<section id="food">
+  <div class="eye">Food delivery</div>
+  <h2>Warung to your door.</h2>
+  <p>Enjoy simple, delicious local food from D'kubu Warung during their opening hours. Order by phone or WhatsApp, and tell them you are at Zen Hideaway #2.</p>
+  <a class="btn" data-wa="dkubu" data-msg="Hello D'kubu Warung, this is Zen Hideaway #2. I would like to order:">Order from D'kubu Warung</a>
+  <p class="note">+62 878-6104-3121 · WhatsApp</p>
+</section>
+
+<footer><img src="img/logo-black.png" alt="">#2 · Bongkasa · Bali<br>Thank you for staying with us.</footer>
+
+<script>
+var WA={staff:"6281239645315",dkubu:"6287861043121"}, TAG="[ZEN HIDEAWAY #2] ";
+var I={house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+staff:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .1 5.5 2.6 5.5 5.7"/>',
+breakfast:'<path d="M4 11h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 12h1.5a2 2 0 0 1 0 4H17"/><path d="M8 4c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3"/>',
+garden:'<path d="M6 3v18M18 3v18"/><path d="M8 3l1.5 11M16 3l-1.5 11"/><path d="M8.5 14h7"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+go:'<path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
+food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>'};
+var T=[["house","The house","Wabi-sabi and the village"],["staff","Our team","Who\u2019s who"],["breakfast","Breakfast","Order to the villa"],["garden","Swing & spider web","The garden, safely"],["info","House info","Wi-Fi, safe, mosquitoes"],["go","Getting around","Rides with Pak Wayan"],["food","Food delivery","D\u2019kubu Warung"]];
+var $=function(i){return document.getElementById(i)};
+$("tiles").innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+I[t[0]]+'</svg><b>'+t[1]+'</b><small>'+t[2]+'</small></button>'}).join("");
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===(id||"home-s"))});$("back").classList.toggle("on",!!id&&id!=="home-s");window.scrollTo(0,0)}
+function go(id){history.pushState({},"",id?"#"+id:location.pathname);show(id)}
+$("tiles").onclick=function(e){var b=e.target.closest("button");if(b)go(b.dataset.t)};
+$("home").onclick=$("back").onclick=function(){go("")};
+addEventListener("popstate",function(){show(location.hash.slice(1))});
+if(location.hash&&$(location.hash.slice(1)))show(location.hash.slice(1));
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me/"+WA[a.dataset.wa]+"?text="+encodeURIComponent(TAG+(a.dataset.msg||""));a.target="_blank";a.rel="noopener"});
+// Breakfast order
+(function(){var q=2,P=60000;
+  var t=$("btime");for(var h=7;h<=10;h++)["00","30"].forEach(function(m){if(h===10&&m==="30")return;var o=document.createElement("option");o.textContent=h+":"+m;if(h===8&&m==="00")o.selected=true;t.appendChild(o)});
+  function upd(){$("bq").textContent=q;$("btot").textContent="IDR "+(q*P).toLocaleString("en-US")}
+  document.querySelector("#breakfast .qty").onclick=function(e){var b=e.target.closest("button");if(!b)return;q=Math.max(1,Math.min(10,q+ +b.dataset.d));upd()};
+  $("bsend").onclick=function(e){e.preventDefault();
+    var m=TAG+"Breakfast order"+($("bname").value.trim()?" ("+$("bname").value.trim()+")":"")+":\n"+q+" plate"+(q>1?"s":"")+" \u00d7 IDR 60,000 = IDR "+(q*P).toLocaleString("en-US")+"\n"+$("bday").value+" at "+t.value+($("bnote").value.trim()?"\nNotes: "+$("bnote").value.trim():"");
+    location.href="https://wa.me/"+WA.staff+"?text="+encodeURIComponent(m)};
+  upd()})();
+</script>
+</body>
+</html>
