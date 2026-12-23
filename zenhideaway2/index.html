@@ -68,6 +68,11 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
 .op button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #plates{border-top:1px solid var(--ink);margin-top:18px}#plates:empty{display:none}
 #plates .row button{border:0;background:none;color:var(--sub);font:400 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:40px}
+.wi{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wi .t{flex:1}.wi b{display:block;font:400 17px var(--sans)}.wi small{display:block;font:300 14px var(--sans);color:var(--sub)}
+.wi .pr{font:400 15px var(--sans);white-space:nowrap}
+.wi .qty button{width:42px;height:40px}
+#wmenu h3:first-child{margin-top:24px}
 </style>
 </head>
 <body>
@@ -184,9 +189,17 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
 <section id="food">
   <div class="eye">Food delivery</div>
   <h2>Warung to your door.</h2>
-  <p>Enjoy simple, delicious local food from D'kubu Warung during their opening hours. Order by phone or WhatsApp, and tell them you are at Zen Hideaway #2.</p>
-  <a class="btn" data-wa="dkubu" data-msg="Hello D'kubu Warung, this is Zen Hideaway #2. I would like to order:">Order from D'kubu Warung</a>
-  <p class="note">+62 878-6104-3121 · WhatsApp</p>
+  <p>Simple, home-style Indonesian food from D'kubu Warung, our neighbour, delivered to the villa.</p>
+  <div class="rows">
+    <div class="row"><span class="k">Breakfast</span><span class="v">7:30 &ndash; 11:00</span></div>
+    <div class="row"><span class="k">Lunch &amp; dinner</span><span class="v">13:00 &ndash; 22:00</span></div>
+  </div>
+  <div id="wmenu"></div>
+  <h3>Your order</h3>
+  <div class="frm"><label class="full">Your name<input id="wname" placeholder="e.g. Sam"></label><label class="full">Notes<input id="wnote" placeholder="Not spicy, time, extra rice..."></label></div>
+  <div class="row tot"><span id="wcount">Nothing chosen yet</span><span class="v" id="wtot"></span></div>
+  <a class="btn" id="wsend" href="#">Send food order</a>
+  <p class="note">Sends via WhatsApp. Please have cash ready on delivery.</p>
 </section>
 
 <footer><img src="img/logo-black.png" alt="">#2 · Bongkasa · Bali<br>Thank you for staying with us.</footer>
@@ -200,7 +213,7 @@ garden:'<path d="M6 3v18M18 3v18"/><path d="M8 3l1.5 11M16 3l-1.5 11"/><path d="
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
 go:'<path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
 food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>'};
-var T=[["house","The house","Open-air living, the village"],["staff","Our team","Who\u2019s who"],["breakfast","Breakfast","Build your plate"],["garden","The swing","Over the valley"],["info","House info","Gate, Wi-Fi, safe"],["go","Getting around","Rides with Pak Wayan"],["food","Food delivery","D\u2019kubu Warung"]];
+var T=[["house","The house","Open-air living, the village"],["staff","Our team","Who\u2019s who"],["breakfast","Breakfast","Build your plate"],["garden","The swing","Over the valley"],["info","House info","Gate, Wi-Fi, safe"],["go","Getting around","Rides with Pak Wayan"],["food","Food delivery","D\u2019kubu Warung menu"]];
 var $=function(i){return document.getElementById(i)};
 $("tiles").innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+I[t[0]]+'</svg><b>'+t[1]+'</b><small>'+t[2]+'</small></button>'}).join("");
 function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===(id||"home-s"))});$("back").classList.toggle("on",!!id&&id!=="home-s");window.scrollTo(0,0)}
@@ -241,6 +254,27 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     if($("bnote").value.trim())m+="\nNotes: "+$("bnote").value.trim();
     location.href="https://wa.me/"+WA.staff+"?text="+encodeURIComponent(m)};
   draw()})();
+// D'kubu Warung menu. Prices in thousands of rupiah. null = ask.
+(function(){
+  var W=[["Rice & noodles",[["Nasi goreng","Fried rice",50],["Mie goreng","Fried noodles",50],["Capcay","Stir-fried vegetables",40],["Sayur ijo","Sauteed greens",40],["Fuyung hai","Indonesian omelette, sweet-sour sauce",50]]],
+   ["Chicken",[["Ayam bakar","Grilled chicken",75],["Ayam goreng","Fried chicken",65],["Ayam saos kecap","Chicken in sweet soy",75],["Ayam sayur","Chicken with vegetables",75]]],
+   ["Grill & fish",[["Iga bakar","Grilled ribs",90],["Ikan goreng","Fried fish, price on request",null],["Sosis bakar","Grilled sausages",40]]],
+   ["Sides & sweet",[["Nasi putih","Steamed rice",25],["Kentang goreng","French fries",40],["Pancake","",40]]],
+   ["Drinks",[["Fresh juice","Ask for today\u2019s fruits",null],["Soft drink","",null],["Beer","",null],["Pop Ice","Blended ice drink",null],["Aqua","Mineral water",null]]]];
+  var q={},k=function(n){return "IDR "+(n*1000).toLocaleString("en-US")};
+  $("wmenu").innerHTML=W.map(function(c,ci){return '<h3>'+c[0]+'</h3>'+c[1].map(function(it,ii){var id=ci+"-"+ii;
+    return '<div class="wi"><div class="t"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</div><span class="pr">'+(it[2]==null?"Ask":(it[0]==="Pancake"?"IDR 40\u201350k":k(it[2])))+'</span><div class="qty"><button type="button" data-id="'+id+'" data-d="-1">&minus;</button><span id="w'+id+'">0</span><button type="button" data-id="'+id+'" data-d="1">+</button></div></div>'}).join("")}).join("");
+  function item(id){var a=id.split("-");return W[+a[0]][1][+a[1]]}
+  function upd(){var n=0,t=0,un=0;Object.keys(q).forEach(function(id){var it=item(id);n+=q[id];if(it[2]==null)un++;else t+=it[2]*q[id];$("w"+id).textContent=q[id]});
+    $("wcount").textContent=n?n+" item"+(n>1?"s":""):"Nothing chosen yet";$("wtot").textContent=n?k(t)+(un?" + ask":""):""}
+  $("wmenu").onclick=function(e){var b=e.target.closest("button");if(!b)return;var id=b.dataset.id;q[id]=Math.max(0,(q[id]||0)+ +b.dataset.d);if(!q[id]){$("w"+id).textContent=0;delete q[id]}upd()};
+  $("wsend").onclick=function(e){e.preventDefault();var ids=Object.keys(q);if(!ids.length){alert("Please choose at least one item.");return}
+    var n=$("wname").value.trim(),t=0,m=TAG+"Food order from D'kubu Warung"+(n?" ("+n+")":"")+":";
+    ids.forEach(function(id){var it=item(id);m+="\n"+q[id]+" x "+it[0];if(it[2]!=null)t+=it[2]*q[id]});
+    m+="\nTotal: "+k(t)+(ids.some(function(id){return item(id)[2]==null})?" + items to price":"");
+    if($("wnote").value.trim())m+="\nNotes: "+$("wnote").value.trim();
+    location.href="https://wa.me/"+WA.staff+"?text="+encodeURIComponent(m)};
+})();
 </script>
 </body>
 </html>
