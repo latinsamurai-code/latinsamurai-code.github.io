@@ -192,6 +192,20 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <a class="btn" data-wa="staff" data-msg="Hello Pak Wayan, I would like to book a ride:">Book a ride</a>
 </section>
 
+<section id="beer">
+  <div class="eye">Cold beer</div>
+  <h2>A cold Bintang, delivered.</h2>
+  <p>Chilled bottles of Bintang, brought to your villa by our team.</p>
+  <div class="rows">
+    <div class="row"><span class="k">Bintang, small bottle<br><span class="v" style="font-size:15px">IDR 40,000</span></span><div class="qty" id="bk"><button type="button" data-i="0" data-d="-1" aria-label="Fewer">&minus;</button><span id="bk0">0</span><button type="button" data-i="0" data-d="1" aria-label="More">+</button></div></div>
+    <div class="row"><span class="k">Bintang, large bottle<br><span class="v" style="font-size:15px">IDR 50,000</span></span><div class="qty" id="bk1w"><button type="button" data-i="1" data-d="-1" aria-label="Fewer">&minus;</button><span id="bk1">0</span><button type="button" data-i="1" data-d="1" aria-label="More">+</button></div></div>
+  </div>
+  <div class="frm"><label class="full">Your name<input id="bkname" placeholder="e.g. Sam"></label></div>
+  <div class="row tot"><span>Total</span><span class="v" id="bktot">IDR 0</span></div>
+  <a class="btn" id="bksend" href="#">Order beer</a>
+  <p class="note">Sends via WhatsApp to Ibu Kadek. Payment in cash.</p>
+</section>
+
 <section id="food">
   <div class="eye">Food delivery</div>
   <h2>Warung to your door.</h2>
@@ -220,8 +234,9 @@ breakfast:'<path d="M4 11h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 12h
 garden:'<path d="M6 3v18M18 3v18"/><path d="M8 3l1.5 11M16 3l-1.5 11"/><path d="M8.5 14h7"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
 go:'<path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
+beer:'<path d="M8 3h8l-1 4v13a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V7z"/><path d="M9 11h6"/>',
 food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>'};
-var T=[["house","The house","Open-air living, the village"],["staff","Our team","Who\u2019s who"],["breakfast","Breakfast","Build your plate"],["garden","The swing","Over the valley"],["info","House info","Gate, Wi-Fi, safe"],["go","Getting around","Rides with Pak Wayan"],["food","Food delivery","D\u2019kubu Warung menu"]];
+var T=[["house","The house","Open-air living, the village"],["staff","Our team","Who\u2019s who"],["breakfast","Breakfast","Build your plate"],["garden","The swing","Over the valley"],["info","House info","Gate, Wi-Fi, safe"],["go","Getting around","Rides with Pak Wayan"],["food","Food delivery","D\u2019kubu Warung menu"],["beer","Cold beer","Bintang to your villa"]];
 var $=function(i){return document.getElementById(i)};
 $("tiles").innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+I[t[0]]+'</svg><b>'+t[1]+'</b><small>'+t[2]+'</small></button>'}).join("");
 function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===(id||"home-s"))});$("back").classList.toggle("on",!!id&&id!=="home-s");window.scrollTo(0,0)}
@@ -286,6 +301,15 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     if($("wnote").value.trim())m+="\nNotes: "+$("wnote").value.trim();
     location.href="https://wa.me/"+WA.kadek+"?text="+encodeURIComponent(m)};
 })();
+// Bintang
+(function(){var P=[40,50],N=["Bintang, small","Bintang, large"],q=[0,0],k=function(n){return "IDR "+(n*1000).toLocaleString("en-US")};
+  function upd(){$("bk0").textContent=q[0];$("bk1").textContent=q[1];$("bktot").textContent=k(q[0]*P[0]+q[1]*P[1])}
+  document.querySelectorAll("#beer .qty").forEach(function(el){el.onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i;q[i]=Math.max(0,Math.min(24,q[i]+ +b.dataset.d));upd()}});
+  $("bksend").onclick=function(e){e.preventDefault();if(!q[0]&&!q[1]){alert("Please choose at least one bottle.");return}
+    var n=$("bkname").value.trim(),m=TAG+"Beer order"+(n?" ("+n+")":"")+":";
+    q.forEach(function(x,i){if(x)m+="\n"+x+" x "+N[i]});m+="\nTotal: "+k(q[0]*P[0]+q[1]*P[1])+" (cash)";
+    location.href="https://wa.me/"+WA.kadek+"?text="+encodeURIComponent(m)};
+  upd()})();
 </script>
 </body>
 </html>
