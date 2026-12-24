@@ -125,7 +125,8 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="eye">Breakfast</div>
   <h2>Good morning.</h2>
   <p>One main and one fresh for each plate, cooked by our team and served at the villa. Build each plate, then send the order.</p>
-  <div class="rows"><div class="row"><span class="k">Breakfast plate</span><span class="v">IDR 60,000</span></div><div class="row"><span class="k">Balinese coffee</span><span class="v">IDR 30,000</span></div><div class="row"><span class="k">Tea</span><span class="v">IDR 20,000</span></div></div>
+  <div class="rows"><div class="row"><span class="k">Breakfast plate</span><span class="v">IDR 60,000</span></div><div class="row"><span class="k">Balinese coffee, black or with milk</span><span class="v">IDR 20,000</span></div><div class="row"><span class="k">Tea, black or with milk</span><span class="v">IDR 20,000</span></div><div class="row"><span class="k">Whole coconut</span><span class="v">IDR 30,000</span></div></div>
+  <p class="note">Please order by 6 pm the day before.</p>
   <h3>I &nbsp;The main &middot; choose one</h3>
   <div class="ch" data-g="m"></div>
   <div class="op" id="opm"></div>
@@ -134,12 +135,11 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="op" id="opf"></div>
   <a class="btn ghost" id="badd" href="#">Add this plate</a>
   <div id="plates"></div>
-  <h3>Coffee &amp; tea</h3>
-  <div class="row"><span class="k">Balinese coffee</span><div class="qty" id="cq"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="cn">0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
-  <div class="row"><span class="k">Tea</span><div class="qty" id="tq"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><span id="tn">0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+  <h3>Drinks</h3>
+  <div id="bdrinks"></div>
   <h3>When</h3>
   <div class="frm">
-    <label>Day<select id="bday"><option>Tomorrow</option><option>Today</option></select></label>
+    <label>Day<select id="bday"><option>Tomorrow</option></select></label>
     <label>Time<select id="btime"></select></label>
     <label class="full">Your name<input id="bname" placeholder="e.g. Sam"></label>
     <label class="full">Notes<input id="bnote" placeholder="Allergies, vegetarian..."></label>
@@ -195,14 +195,13 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
 <section id="food">
   <div class="eye">Food delivery</div>
   <h2>Warung to your door.</h2>
-  <p>Simple, home-style Indonesian food from D'kubu Warung, our neighbour, delivered to the villa.</p>
+  <p>Simple, home-style Indonesian food from D'kubu Warung, our neighbour, delivered to the villa for lunch and dinner.</p>
   <div class="rows">
-    <div class="row"><span class="k">Breakfast</span><span class="v">7:30 &ndash; 11:00</span></div>
     <div class="row"><span class="k">Lunch &amp; dinner</span><span class="v">13:00 &ndash; 22:00</span></div>
   </div>
   <div id="wmenu"></div>
   <h3>Your order</h3>
-  <div class="frm"><label class="full">Your name<input id="wname" placeholder="e.g. Sam"></label><label class="full">Notes<input id="wnote" placeholder="Not spicy, time, extra rice..."></label></div>
+  <div class="frm"><label class="full">Your name<input id="wname" placeholder="e.g. Sam"></label><label class="full">Notes<input id="wnote" placeholder="Juice flavour, not spicy, time..."></label></div>
   <div class="row tot"><span id="wcount">Nothing chosen yet</span><span class="v" id="wtot"></span></div>
   <a class="btn" id="wsend" href="#">Send food order</a>
   <p class="note">Sends via WhatsApp to Ibu Kadek. Payment in cash on delivery.</p>
@@ -230,7 +229,7 @@ addEventListener("popstate",function(){show(location.hash.slice(1))});
 if(location.hash&&$(location.hash.slice(1)))show(location.hash.slice(1));
 document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me/"+WA[a.dataset.wa]+"?text="+encodeURIComponent(TAG+(a.dataset.msg||""));a.target="_blank";a.rel="noopener"});
 // Breakfast order
-(function(){var P=60,C=30,T=20,teas=0,cups=0,plates=[],sel={m:null,mo:null,f:null,fo:null};
+(function(){var P=60,DR=[["Balinese coffee, black",20],["Balinese coffee with milk",20],["Tea, black",20],["Tea with milk",20],["Whole coconut",30]],dq=DR.map(function(){return 0}),plates=[],sel={m:null,mo:null,f:null,fo:null};
   var M={m:[["Eggs","with pork bacon, chicken sausage, vegetables, toast and avocado",["Omelette","Fried","Scrambled","Poached"]],["Pancakes","with honey and maple syrup",["Banana","Pineapple","Plain"]]],
          f:[["Fruit platter","fresh tropical fruits",[]],["Fruit juice","freshly squeezed",["Orange","Watermelon","Pineapple","Papaya"]]]};
   var k=function(n){return "IDR "+(n*1000).toLocaleString("en-US")};
@@ -242,36 +241,36 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     ["m","f"].forEach(function(g){document.querySelectorAll('.ch[data-g="'+g+'"] button').forEach(function(b){b.classList.toggle("on",+b.dataset.i===sel[g])});
       var o=sel[g]==null?[]:M[g][sel[g]][2];$("op"+g).innerHTML=o.map(function(x,i){return '<button type="button" data-o="'+i+'"'+(i===sel[g+"o"]?' class="on"':'')+'>'+x+'</button>'}).join("")});
     $("plates").innerHTML=plates.map(function(p,i){return '<div class="row"><span>Plate '+(i+1)+': '+p+'</span><button type="button" data-x="'+i+'">Remove</button></div>'}).join("");
-    $("cn").textContent=cups;$("tn").textContent=teas;$("btot").textContent=k(plates.length*P+cups*C+teas*T)}
+    dq.forEach(function(q,i){$("dq"+i).textContent=q});$("btot").textContent=k(tot())}
+  function tot(){return plates.length*P+dq.reduce(function(a,q,i){return a+q*DR[i][1]},0)}
   function name(g){var x=M[g][sel[g]],o=x[2].length?x[2][sel[g+"o"]]:null;return g==="m"?(o?o+" "+x[0].toLowerCase():x[0]):(o?o+" juice":x[0])}
   $("badd").onclick=function(e){e.preventDefault();
     if(sel.m==null||sel.f==null){alert("Please choose one main and one fresh.");return}
     if((M.m[sel.m][2].length&&sel.mo==null)||(M.f[sel.f][2].length&&sel.fo==null)){alert("Please choose an option for each.");return}
     plates.push(name("m")+", "+name("f"));sel={m:null,mo:null,f:null,fo:null};draw()};
   $("plates").onclick=function(e){var b=e.target.closest("button");if(b){plates.splice(+b.dataset.x,1);draw()}};
-  $("cq").onclick=function(e){var b=e.target.closest("button");if(b){cups=Math.max(0,Math.min(20,cups+ +b.dataset.d));draw()}};
-  $("tq").onclick=function(e){var b=e.target.closest("button");if(b){teas=Math.max(0,Math.min(20,teas+ +b.dataset.d));draw()}};
+  $("bdrinks").innerHTML=DR.map(function(d,i){return '<div class="row"><span class="k">'+d[0]+'</span><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Fewer">&minus;</button><span id="dq'+i+'">0</span><button type="button" data-i="'+i+'" data-d="1" aria-label="More">+</button></div></div>'}).join("");
+  $("bdrinks").onclick=function(e){var b=e.target.closest("button");if(b){var i=+b.dataset.i;dq[i]=Math.max(0,Math.min(20,dq[i]+ +b.dataset.d));draw()}};
   var t=$("btime");for(var h=7;h<=10;h++)["00","30"].forEach(function(m){if(h===10&&m==="30")return;var o=document.createElement("option");o.textContent=h+":"+m;if(h===8&&m==="00")o.selected=true;t.appendChild(o)});
   $("bsend").onclick=function(e){e.preventDefault();
-    if(!plates.length&&!cups&&!teas){alert("Please add at least one plate.");return}
+    if(!plates.length&&!dq.some(function(q){return q})){alert("Please add at least one plate.");return}
     var n=$("bname").value.trim(),m=TAG+"Breakfast order"+(n?" ("+n+")":"")+": "+$("bday").value+" at "+t.value;
     plates.forEach(function(p,i){m+="\n"+(i+1)+". "+p});
-    if(cups)m+="\n"+cups+" x Balinese coffee";
-    if(teas)m+="\n"+teas+" x Tea";
-    m+="\nTotal: "+k(plates.length*P+cups*C+teas*T)+" (cash)";
+    dq.forEach(function(q,i){if(q)m+="\n"+q+" x "+DR[i][0]});
+    m+="\nTotal: "+k(tot())+" (cash)";
     if($("bnote").value.trim())m+="\nNotes: "+$("bnote").value.trim();
     location.href="https://wa.me/"+WA.kadek+"?text="+encodeURIComponent(m)};
   draw()})();
 // D'kubu Warung menu. Prices in thousands of rupiah. null = ask.
 (function(){
-  var W=[["Rice & noodles",[["Nasi goreng","Fried rice",50],["Mie goreng","Fried noodles",50],["Capcay","Stir-fried vegetables",40],["Sayur ijo","Sauteed greens",40],["Fuyung hai","Indonesian omelette, sweet-sour sauce",50]]],
-   ["Chicken",[["Ayam bakar","Grilled chicken",75],["Ayam goreng","Fried chicken",65],["Ayam saos kecap","Chicken in sweet soy",75],["Ayam sayur","Chicken with vegetables",75]]],
-   ["Grill & fish",[["Iga bakar","Grilled ribs",90],["Ikan goreng","Fried fish, price on request",null],["Sosis bakar","Grilled sausages",40]]],
-   ["Sides & sweet",[["Nasi putih","Steamed rice",25],["Kentang goreng","French fries",40],["Pancake","",40]]],
-   ["Drinks",[["Fresh juice","Ask for today\u2019s fruits",null],["Soft drink","",null],["Beer","",null],["Pop Ice","Blended ice drink",null],["Aqua","Mineral water",null]]]];
+  var W=[["Chicken",[["Chicken fried rice","",40],["Chicken fried noodle","",40],["Grill chicken","",50],["Fried chicken","",45],["Chicken black soya","Chicken in black soy sauce",45],["Chicken teriyaki","",50],["Chicken katsu","",50],["Grill chicken sausages","",40]]],
+   ["Seafood",[["Deep fried fish","",55],["Shrimp with butter sauce","",55],["Shrimp with sweet sour sauce","",55]]],
+   ["Vegetarian",[["Vegetarian fried rice","",35],["Vegetarian fried noodle","",35],["Tempe & tahu","Fried tempeh and tofu",35],["Sayur ijo","Sauteed greens",35],["Capcay","Stir-fried vegetables",35],["Fuyunghai","Indonesian omelette, sweet-sour sauce",40]]],
+   ["Snacks & dessert",[["French fries & nugget","",40],["Fruit platter","",25],["Banana pancake","",35],["Pancake with ice cream","",40],["Fried banana with chocolate","",35],["Banana split","",35]]],
+   ["Drinks",[["Fruit juice","Orange, watermelon, carrot, banana, pineapple, tomato or avocado",20],["Soft drink","Cola, Fanta or Sprite",15],["Mineral water","",15],["Beer, small","",35],["Beer, large","",45]]]];
   var q={},k=function(n){return "IDR "+(n*1000).toLocaleString("en-US")};
   $("wmenu").innerHTML=W.map(function(c,ci){return '<h3>'+c[0]+'</h3>'+c[1].map(function(it,ii){var id=ci+"-"+ii;
-    return '<div class="wi"><div class="t"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</div><span class="pr">'+(it[2]==null?"Ask":(it[0]==="Pancake"?"IDR 40\u201350k":k(it[2])))+'</span><div class="qty"><button type="button" data-id="'+id+'" data-d="-1">&minus;</button><span id="w'+id+'">0</span><button type="button" data-id="'+id+'" data-d="1">+</button></div></div>'}).join("")}).join("");
+    return '<div class="wi"><div class="t"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</div><span class="pr">'+(it[2]==null?"Ask":k(it[2]))+'</span><div class="qty"><button type="button" data-id="'+id+'" data-d="-1">&minus;</button><span id="w'+id+'">0</span><button type="button" data-id="'+id+'" data-d="1">+</button></div></div>'}).join("")}).join("");
   function item(id){var a=id.split("-");return W[+a[0]][1][+a[1]]}
   function upd(){var n=0,t=0,un=0;Object.keys(q).forEach(function(id){var it=item(id);n+=q[id];if(it[2]==null)un++;else t+=it[2]*q[id];$("w"+id).textContent=q[id]});
     $("wcount").textContent=n?n+" item"+(n>1?"s":""):"Nothing chosen yet";$("wtot").textContent=n?k(t)+(un?" + ask":""):""}
