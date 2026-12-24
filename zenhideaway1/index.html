@@ -196,13 +196,16 @@ footer img{height:22px;opacity:.75;display:block;margin:0 auto 8px}
   <div class="eye">Food delivery</div>
   <h2>Warung to your door.</h2>
   <p>Simple, home-style Indonesian food from D'kubu Warung, our neighbour, delivered to the villa for lunch and dinner.</p>
+  <p class="sub">A 20% delivery and service charge is added to the menu prices and included in your total.</p>
   <div class="rows">
     <div class="row"><span class="k">Lunch &amp; dinner</span><span class="v">13:00 &ndash; 22:00</span></div>
   </div>
   <div id="wmenu"></div>
   <h3>Your order</h3>
   <div class="frm"><label class="full">Your name<input id="wname" placeholder="e.g. Sam"></label><label class="full">Notes<input id="wnote" placeholder="Juice flavour, not spicy, time..."></label></div>
-  <div class="row tot"><span id="wcount">Nothing chosen yet</span><span class="v" id="wtot"></span></div>
+  <div class="row"><span class="k" id="wcount">Nothing chosen yet</span><span class="v" id="wsub"></span></div>
+  <div class="row"><span class="k">Delivery &amp; service, 20%</span><span class="v" id="wsc"></span></div>
+  <div class="row tot"><span>Total</span><span class="v" id="wtot"></span></div>
   <a class="btn" id="wsend" href="#">Send food order</a>
   <p class="note">Sends via WhatsApp to Ibu Kadek. Payment in cash on delivery.</p>
 </section>
@@ -273,12 +276,13 @@ document.querySelectorAll("[data-wa]").forEach(function(a){a.href="https://wa.me
     return '<div class="wi"><div class="t"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</div><span class="pr">'+(it[2]==null?"Ask":k(it[2]))+'</span><div class="qty"><button type="button" data-id="'+id+'" data-d="-1">&minus;</button><span id="w'+id+'">0</span><button type="button" data-id="'+id+'" data-d="1">+</button></div></div>'}).join("")}).join("");
   function item(id){var a=id.split("-");return W[+a[0]][1][+a[1]]}
   function upd(){var n=0,t=0,un=0;Object.keys(q).forEach(function(id){var it=item(id);n+=q[id];if(it[2]==null)un++;else t+=it[2]*q[id];$("w"+id).textContent=q[id]});
-    $("wcount").textContent=n?n+" item"+(n>1?"s":""):"Nothing chosen yet";$("wtot").textContent=n?k(t)+(un?" + ask":""):""}
+    $("wcount").textContent=n?n+" item"+(n>1?"s":""):"Nothing chosen yet";$("wsub").textContent=n?k(t):"";$("wsc").textContent=n?k(sc(t)):"";$("wtot").textContent=n?k(t+sc(t))+(un?" + ask":""):""}
+  function sc(t){return Math.round(t*0.2)}
   $("wmenu").onclick=function(e){var b=e.target.closest("button");if(!b)return;var id=b.dataset.id;q[id]=Math.max(0,(q[id]||0)+ +b.dataset.d);if(!q[id]){$("w"+id).textContent=0;delete q[id]}upd()};
   $("wsend").onclick=function(e){e.preventDefault();var ids=Object.keys(q);if(!ids.length){alert("Please choose at least one item.");return}
     var n=$("wname").value.trim(),t=0,m=TAG+"Food order from D'kubu Warung"+(n?" ("+n+")":"")+":";
     ids.forEach(function(id){var it=item(id);m+="\n"+q[id]+" x "+it[0];if(it[2]!=null)t+=it[2]*q[id]});
-    m+="\nTotal: "+k(t)+(ids.some(function(id){return item(id)[2]==null})?" + items to price":"");
+    m+="\nSubtotal: "+k(t)+"\nDelivery & service (20%): "+k(sc(t))+"\nTotal: "+k(t+sc(t))+" (cash)"+(ids.some(function(id){return item(id)[2]==null})?" + items to price":"");
     if($("wnote").value.trim())m+="\nNotes: "+$("wnote").value.trim();
     location.href="https://wa.me/"+WA.kadek+"?text="+encodeURIComponent(m)};
 })();
